@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">寶寶鎖屏</string>
+    <string name="service_label">寶寶鎖屏守門員</string>
+    <string name="service_desc">手機鎖定時：螢幕一亮就打開寶寶遊戲，並把被拉下來的快速設定收回去。解鎖後不會有任何作用。</string>
+</resources>
