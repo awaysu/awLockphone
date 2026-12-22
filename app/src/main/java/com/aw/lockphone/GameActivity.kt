@@ -31,6 +31,15 @@ class GameActivity : Activity() {
         @Volatile
         var hasFocus = false
             private set
+
+        @Volatile
+        private var current: GameActivity? = null
+
+        /** 相機（連按兩下電源）出來了 → 遊戲讓開，不要蓋住相機。 */
+        fun stepAside() {
+            val a = current ?: return
+            a.runOnUiThread { if (!a.isFinishing) a.leave() }
+        }
     }
 
     private lateinit var view: GameView
@@ -58,6 +67,7 @@ class GameActivity : Activity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        current = this
         setShowWhenLocked(true)
         fromLock = intent.getBooleanExtra(EXTRA_FROM_LOCK, false)
 
@@ -128,6 +138,7 @@ class GameActivity : Activity() {
     }
 
     override fun onDestroy() {
+        if (current === this) current = null
         handler.removeCallbacksAndMessages(null)
         runCatching { camera.unregisterTorchCallback(torchCallback) }
         runCatching { unregisterReceiver(unlockReceiver) }

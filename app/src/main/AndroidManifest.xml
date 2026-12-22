@@ -3,6 +3,12 @@
 
     <uses-permission android:name="android.permission.VIBRATE" />
 
+    <!-- 要知道哪個 App 是相機（連按兩下電源鍵開的鎖定相機） -->
+    <queries>
+        <intent><action android:name="android.media.action.STILL_IMAGE_CAMERA_SECURE" /></intent>
+        <intent><action android:name="android.media.action.STILL_IMAGE_CAMERA" /></intent>
+    </queries>
+
     <application
         android:allowBackup="false"
         android:label="@string/app_name"
